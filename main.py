@@ -11,6 +11,10 @@ import os
 
 ENTRY = "Me and the Bot Holding My $2 Hostage"
 
+# The gate allows 1-140 characters; fail loudly instead of
+# submitting an entry the scorer would refuse.
+assert 1 <= len(ENTRY) <= 140, "entry must be 1-140 characters"
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
